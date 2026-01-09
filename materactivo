@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aventura Matemática</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; text-align: center; }
+    .game { background: white; padding: 20px; max-width: 500px; margin: 40px auto; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+    button { padding: 10px 20px; margin-top: 10px; cursor: pointer; }
+    input { padding: 8px; width: 80px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="game">
+  <h1>🎮 Aventura Matemática</h1>
+  <p id="personaje"></p>
+  <p id="nivel"></p>
+  <p id="pregunta"></p>
+  <input type="number" id="respuesta" />
+  <br />
+  <button onclick="verificar()">Responder</button>
+  <p id="mensaje"></p>
+</div>
+
+<script>
+  // PERSONAJES
+  const personajes = {
+    jugador: "👦 Alex (Jugador)",
+    maestro: "🧠 Profesor Números", 
+    enemigo: "👾 Error Matemático"
+  };
+
+  let nivelActual = 1;
+  let respuestaCorrecta = 0;
+
+  document.getElementById("personaje").innerText =
+    `Personajes: ${personajes.jugador}, ${personajes.maestro}, ${personajes.enemigo}`;
+
+  function nuevaPregunta() {
+    let a = Math.floor(Math.random() * 10) + 1;
+    let b = Math.floor(Math.random() * 10) + 1;
+    let pregunta = "";
+
+    if (nivelActual === 1) {
+      pregunta = `${a} + ${b}`;
+      respuestaCorrecta = a + b;
+    } else if (nivelActual === 2) {
+      pregunta = `${a} × ${b}`;
+      respuestaCorrecta = a * b;
+    } else {
+      pregunta = `${a * b} ÷ ${a}`;
+      respuestaCorrecta = b;
+    }
+
+    document.getElementById("nivel").innerText = `Nivel ${nivelActual}`;
+    document.getElementById("pregunta").innerText = `Resuelve: ${pregunta}`;
+    document.getElementById("respuesta").value = "";
+    document.getElementById("mensaje").innerText = "";
+  }
+
+  function verificar() {
+    const r = Number(document.getElementById("respuesta").value);
+
+    if (r === respuestaCorrecta) {
+      document.getElementById("mensaje").innerText = "✅ Correcto";
+      nivelActual++;
+      if (nivelActual > 3) {
+        document.getElementById("mensaje").innerText = "🎉 ¡Ganaste el juego!";
+      } else {
+        setTimeout(nuevaPregunta, 1000);
+      }
+    } else {
+      document.getElementById("mensaje").innerText = "❌ Intenta otra vez";
+    }
+  }
+
+  nuevaPregunta();
+</script>
+
+</body>
+</html>
